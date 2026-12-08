@@ -3,41 +3,57 @@ import { FAQSchema } from "@/components/schema";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions · SUB2SUB",
-  description: "Answers about free creator and YouTube video listings, voluntary discovery, and account safety on SUB2SUB.",
+  description: "Answers to common questions about SUB2SUB, YouTube growth, coin earning, boosting, and creator safety.",
 };
 
 const faqs = [
   {
     question: "What is SUB2SUB?",
-    answer: "SUB2SUB is a free directory where creators can list YouTube channels and videos, and visitors can discover public content.",
+    answer: "SUB2SUB is a platform where YouTube creators earn coins by watching boosted videos and subscribing to boosted channels. They can then spend those coins to boost their own content and grow their channel.",
   },
   {
-    question: "Are listings or promotions paid?",
-    answer: "No. Creating and browsing listings is free. Coin balances, coin purchases, paid campaigns, and engagement rewards are no longer offered.",
+    question: "How does SUB2SUB work?",
+    answer: "Creators connect their YouTube channel, then complete tasks like watching videos or subscribing to channels to earn coins. Campaign owners spend coins to get real views and subscribers from our community.",
   },
   {
-    question: "How do I list a video or channel?",
-    answer: "Sign in, connect your YouTube channel, and use My Listings. Channel ownership is checked before a channel or video can be listed.",
+    question: "Is SUB2SUB safe for my YouTube channel?",
+    answer: "Yes. We use the official YouTube Data API v3 to verify subscriptions and views. We never ask for your YouTube password, and we only use Public channel verification. Your channel remains secure.",
   },
   {
-    question: "Does a listing guarantee views or subscribers?",
-    answer: "No. Listings are for discovery only. Visitors choose whether to open or interact with content; SUB2SUB does not buy, sell, or guarantee views, subscribers, likes, or watch time.",
+    question: "How do I earn coins?",
+    answer: "You earn coins by: watching boosted videos (10 XP + coins), subscribing to boosted channels (25 XP + coins), daily login streaks, completing daily quests, and inviting friends.",
   },
   {
-    question: "Can I pay someone or earn rewards for engagement?",
-    answer: "No. The directory does not support paid engagement, watch/subscribe tasks, or rewards for interacting with listings. Do not list content that asks visitors to exchange engagement.",
+    question: "How do I spend coins?",
+    answer: "You can create video view campaigns or subscriber campaigns to boost your YouTube content. Set your budget, and real users will watch your videos or subscribe to your channel.",
   },
   {
-    question: "What about purchases from an older version?",
-    answer: "New purchases are disabled. If you have a question about a transaction from an earlier version, contact support@sub2sub.com with the transaction details.",
+    question: "What are the coin packages?",
+    answer: "We offer several coin packages: 500 coins, 1500 coins, 5000 coins, and 12000 coins. Prices vary by package. All purchases are processed securely through Buy Me a Coffee.",
   },
   {
-    question: "How do I remove a listing?",
-    answer: "Open My Listings and pause a listing to hide it, or remove it when you no longer want it shown.",
+    question: "Can I get a refund?",
+    answer: "Due to the digital nature of coins and instant delivery, we generally do not offer refunds. However, if you experience issues with your purchase, contact our support team.",
+  },
+  {
+    question: "How does the referral system work?",
+    answer: "Generate your unique invite code from the Invite & Earn page. Share it with friends. When they sign up and connect their YouTube channel, you both earn bonus coins.",
+  },
+  {
+    question: "What is the daily streak bonus?",
+    answer: "Log in and complete at least one task every day to maintain your streak. Streak bonuses: 3 days = +50 coins, 7 days = +200 coins, 30 days = +1000 coins.",
+  },
+  {
+    question: "How do I level up?",
+    answer: "Earn XP by completing actions: watch videos (+10 XP), subscribe (+25 XP), daily login (+5 XP), sign up (+50 XP). Level up to unlock higher titles and climb the leaderboard.",
+  },
+  {
+    question: "Is there a mobile app?",
+    answer: "SUB2SUB is a web app that works perfectly on mobile browsers. Simply visit sub2sub.com from your phone. No download required.",
   },
   {
     question: "How do I contact support?",
-    answer: "Use the Support page after signing in or email support@sub2sub.com.",
+    answer: "You can reach us through the app's settings page or email us at support@sub2sub.com. We typically respond within 24 hours.",
   },
 ];
 

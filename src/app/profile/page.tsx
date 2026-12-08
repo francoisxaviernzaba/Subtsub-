@@ -1,9 +1,9 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { Users, Eye, Video, Rocket } from "lucide-react";
+import { Coins, TrendingUp, TrendingDown, ShoppingCart, Users, Eye, CheckCircle2, Rocket } from "lucide-react";
 import Link from "next/link";
+import { InviteSection } from "@/components/invite-section";
 import { formatHandle } from "@/lib/format-handle";
-import { freeListingCriteria } from "@/lib/listings";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +12,20 @@ export default async function ProfilePage() {
   if (!u?.user?.id) return null;
   const user = await prisma.user.findUnique({ where: { id: u.user.id } });
   const yt = await prisma.youTubeChannel.findUnique({ where: { userId: u.user.id } });
-  const [totalListings, activeListings, videoListings] = await Promise.all([
-    prisma.campaign.count({ where: { ownerId: u.user.id, status: { not: "CANCELLED" }, ...freeListingCriteria } }),
-    prisma.campaign.count({ where: { ownerId: u.user.id, status: "ACTIVE", ...freeListingCriteria } }),
-    prisma.campaign.count({ where: { ownerId: u.user.id, type: "VIDEO_VIEW", status: { not: "CANCELLED" }, ...freeListingCriteria } }),
-  ]);
+  const balance = await prisma.coinTransaction.aggregate({ where: { userId: u.user.id }, _sum: { deltaCoins: true } });
+  const earned = await prisma.coinTransaction.aggregate({ where: { userId: u.user.id, deltaCoins: { gt: 0 } }, _sum: { deltaCoins: true } });
+  const spent = await prisma.coinTransaction.aggregate({ where: { userId: u.user.id, deltaCoins: { lt: 0 } }, _sum: { deltaCoins: true } });
+  const purchased = await prisma.coinTransaction.aggregate({ where: { userId: u.user.id, type: "COIN_PURCHASE" }, _sum: { deltaCoins: true } });
+  const completedTasks = await prisma.taskCompletion.count({ where: { userId: u.user.id, state: "VERIFIED" } });
+  const activeCampaigns = await prisma.campaign.count({ where: { ownerId: u.user.id, status: "ACTIVE" } });
+  const completedCampaigns = await prisma.campaign.count({ where: { ownerId: u.user.id, status: { in: ["COMPLETED", "EXHAUSTED"] } } });
+
+  const stats = [
+    { label: "Balance", value: balance._sum.deltaCoins ?? 0, icon: Coins, color: "from-amber-400 to-orange-500" },
+    { label: "Earned", value: earned._sum.deltaCoins ?? 0, icon: TrendingUp, color: "from-emerald-400 to-teal-500" },
+    { label: "Spent", value: Math.abs(spent._sum.deltaCoins ?? 0), icon: TrendingDown, color: "from-rose-400 to-pink-500" },
+    { label: "Purchased", value: purchased._sum.deltaCoins ?? 0, icon: ShoppingCart, color: "from-sky-400 to-indigo-500" },
+  ];
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -42,45 +51,43 @@ export default async function ProfilePage() {
         <Link href="/settings#youtube" className="btn btn-outline">Manage YouTube</Link>
       </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        {[
-          { label: "Total listings", value: totalListings, icon: Users },
-          { label: "Active listings", value: activeListings, icon: Eye },
-          { label: "Video listings", value: videoListings, icon: Video },
-        ].map((stat) => {
-          const Icon = stat.icon;
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {stats.map((s) => {
+          const I = s.icon;
           return (
-            <div key={stat.label} className="card p-4">
-              <div className="inline-flex size-9 rounded-lg bg-gradient-to-br from-brand-500 to-rose-500 text-white items-center justify-center"><Icon size={18} /></div>
-              <div className="mt-2 text-xl font-extrabold">{stat.value}</div>
-              <div className="text-xs text-ink-500">{stat.label}</div>
+            <div key={s.label} className="card p-4">
+              <div className={`inline-flex size-9 rounded-lg bg-gradient-to-br ${s.color} text-white items-center justify-center`}><I size={18} /></div>
+              <div className="mt-2 text-xl font-extrabold">{s.value}</div>
+              <div className="text-xs text-ink-500">{s.label}</div>
             </div>
           );
         })}
       </div>
 
+      <InviteSection userId={u.user.id} />
+
       <div className="grid sm:grid-cols-3 gap-3">
+        <Link href="/transactions" className="card p-4 flex items-center gap-3 hover:shadow-soft">
+          <CheckCircle2 className="text-emerald-500" />
+          <div>
+            <div className="font-semibold">{completedTasks} tasks</div>
+            <div className="text-xs text-ink-500">View all completions</div>
+          </div>
+        </Link>
         <Link href="/boost" className="card p-4 flex items-center gap-3 hover:shadow-soft">
           <Rocket className="text-brand-500" />
           <div>
-            <div className="font-semibold">Manage listings</div>
-            <div className="text-xs text-ink-500">Create or update your listings</div>
+            <div className="font-semibold">{activeCampaigns} active</div>
+            <div className="text-xs text-ink-500">Boost campaigns</div>
           </div>
         </Link>
-        <Link href="/s2s" className="card p-4 flex items-center gap-3 hover:shadow-soft">
+        <div className="card p-4 flex items-center gap-3">
           <Eye className="text-ink-500" />
           <div>
-            <div className="font-semibold">Discover creators</div>
-            <div className="text-xs text-ink-500">Browse the directory</div>
+            <div className="font-semibold">{completedCampaigns} completed</div>
+            <div className="text-xs text-ink-500">Lifetime</div>
           </div>
-        </Link>
-        <Link href="/settings#youtube" className="card p-4 flex items-center gap-3 hover:shadow-soft">
-          <Users className="text-ink-500" />
-          <div>
-            <div className="font-semibold">YouTube channel</div>
-            <div className="text-xs text-ink-500">{yt ? "Manage connection" : "Connect a channel"}</div>
-          </div>
-        </Link>
+        </div>
       </div>
     </div>
   );

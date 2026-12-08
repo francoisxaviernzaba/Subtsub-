@@ -59,7 +59,21 @@ async function main() {
     },
   });
 
-  // Sample free listings for local exploration.
+  // Seed some coin balance
+  const existing = await prisma.coinTransaction.findFirst({ where: { userId: owner.id } });
+  if (!existing) {
+    await prisma.coinTransaction.create({
+      data: {
+        userId: owner.id,
+        deltaCoins: 1000,
+        balanceAfter: 1000,
+        type: "COIN_PURCHASE",
+        note: "Seed credit",
+      },
+    });
+  }
+
+  // Sample campaigns (note: skipped in real env without verified channels)
   const ccount = await prisma.campaign.count({ where: { ownerId: owner.id } });
   if (ccount === 0) {
     await prisma.campaign.createMany({
@@ -69,26 +83,26 @@ async function main() {
           type: "VIDEO_VIEW",
           status: "ACTIVE",
           youtubeVideoId: "dQw4w9WgXcQ",
-          title: "Demo Video — Free listing",
+          title: "Demo Video — Earn 10 coins per view",
           thumbnailUrl: "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
-          rewardPerAction: 0,
-          totalBudget: 0,
+          rewardPerAction: 10,
+          totalBudget: 200,
           spentBudget: 0,
-          maxActions: 0,
+          maxActions: 20,
           completedActions: 0,
-          minWatchSeconds: 0,
+          minWatchSeconds: 30,
         },
         {
           ownerId: owner.id,
           type: "SUBSCRIBER",
           status: "ACTIVE",
           youtubeChannelId: "UC_demo_channel_id_xx",
-          title: "@democreator — Free channel listing",
+          title: "@democreator — Subscribe to earn 25 coins",
           thumbnailUrl: "https://yt3.ggpht.com/placeholder/photo.jpg",
-          rewardPerAction: 0,
-          totalBudget: 0,
+          rewardPerAction: 25,
+          totalBudget: 500,
           spentBudget: 0,
-          maxActions: 0,
+          maxActions: 20,
           completedActions: 0,
         },
       ],

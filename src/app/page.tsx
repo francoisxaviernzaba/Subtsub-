@@ -4,8 +4,8 @@ import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "SUB2SUB — Free YouTube Creator & Video Directory",
-  description: "Discover YouTube creators and share your channel or videos in a free directory. No paid promotion or guaranteed engagement.",
+  title: "Sub2Sub (2Sub) — #1 Real YouTube Creator Growth & Video Discovery Platform",
+  description: "Sub2Sub is the verified creator growth and video discovery platform for YouTube creators. Earn coins, discover creators, promote videos, and grow your channel with real engagement.",
   alternates: { canonical: "https://sub2sub.com" },
 };
 
@@ -27,23 +27,23 @@ export default async function Landing() {
         <section className="px-5 pt-20 pb-16">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight">
-              Free Creator & Video Discovery
+              Get 100 Free Coins
             </h1>
             <p className="mt-4 text-xl sm:text-2xl font-semibold text-ink-800 dark:text-ink-200">
               Creator Growth & Video Discovery Platform
             </p>
             <p className="mt-2 text-lg text-ink-500 max-w-2xl mx-auto">
-              Browse public YouTube creator and video listings, or list your own content for free. Discovery is voluntary and engagement is never guaranteed.
+              Discover relevant creators, promote your content through creator-focused campaigns, and build meaningful audiences across today&apos;s social platforms.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link href="/s2s" className="btn btn-primary h-12 px-6 text-base">Browse creators</Link>
-              <Link href="/how-it-works" className="btn btn-outline h-12 px-6 text-base">How it works</Link>
+              <Link href="/login" className="btn btn-primary h-12 px-6 text-base">Start Free with 100 Coins</Link>
+              <Link href="/how-it-works" className="btn btn-outline h-12 px-6 text-base">How Sub2Sub Works</Link>
             </div>
             <div className="mt-6 flex flex-wrap justify-center gap-4 text-sm text-ink-500">
-              <span className="chip">Free listings</span>
-              <span className="chip">Creator-owned content</span>
-              <span className="chip">Voluntary discovery</span>
-              <span className="chip">No engagement guarantees</span>
+              <span className="chip">100% Real Creators & Viewers</span>
+              <span className="chip">Verified Watch Duration</span>
+              <span className="chip">Responsible Creator Growth</span>
+              <span className="chip">Multi-Platform Discovery</span>
             </div>
           </div>
         </section>
@@ -51,27 +51,27 @@ export default async function Landing() {
         <section className="px-5 py-16 bg-[rgb(var(--border))]/30">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl font-extrabold text-center mb-2">Platform Ecosystem</h2>
-            <p className="text-center text-ink-500 mb-10">A simple directory for discovering and sharing YouTube creators</p>
+            <p className="text-center text-ink-500 mb-10">Creator Growth Solutions & Strategies for every platform</p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Link href="/s2s" className="card p-5 hover:border-brand-500/30">
-                <div className="text-sm font-semibold mb-1">Discover creators</div>
-                <div className="text-xs text-ink-500 mb-3">Browse public creator and video listings.</div>
-                <div className="text-xs text-brand-600 font-semibold">Browse directory →</div>
+              <Link href="/youtube-growth" className="card p-5 hover:border-brand-500/30">
+                <div className="text-sm font-semibold mb-1">YouTube Growth Architecture</div>
+                <div className="text-xs text-ink-500 mb-3">Content discovery, retention, CTR, publishing consistency.</div>
+                <div className="text-xs text-brand-600 font-semibold">Explore YouTube Growth →</div>
               </Link>
-              <Link href="/boost" className="card p-5 hover:border-brand-500/30">
-                <div className="text-sm font-semibold mb-1">Share your videos</div>
-                <div className="text-xs text-ink-500 mb-3">Add a free listing for a video you own.</div>
-                <div className="text-xs text-brand-600 font-semibold">Create a listing →</div>
+              <Link href="/youtube-video-promotion" className="card p-5 hover:border-brand-500/30">
+                <div className="text-sm font-semibold mb-1">Video Promotion</div>
+                <div className="text-xs text-ink-500 mb-3">Promote videos through creator-focused discovery campaigns.</div>
+                <div className="text-xs text-brand-600 font-semibold">Promote Videos →</div>
               </Link>
               <Link href="/video-discovery" className="card p-5 hover:border-brand-500/30">
                 <div className="text-sm font-semibold mb-1">Audience & Creator Discovery</div>
-                <div className="text-xs text-ink-500 mb-3">Explore a directory of public YouTube channels.</div>
+                <div className="text-xs text-ink-500 mb-3">Discover creators and audiences in a global verified community.</div>
                 <div className="text-xs text-brand-600 font-semibold">Explore Discovery Network →</div>
               </Link>
-              <Link href="/about" className="card p-5 hover:border-brand-500/30">
-                <div className="text-sm font-semibold mb-1">About the directory</div>
-                <div className="text-xs text-ink-500 mb-3">Learn how free listings and voluntary discovery work.</div>
-                <div className="text-xs text-brand-600 font-semibold">Learn more →</div>
+              <Link href="/creator-campaigns" className="card p-5 hover:border-brand-500/30">
+                <div className="text-sm font-semibold mb-1">Creator Campaigns</div>
+                <div className="text-xs text-ink-500 mb-3">Launch campaigns with customizable watch durations and live analytics.</div>
+                <div className="text-xs text-brand-600 font-semibold">View Campaigns →</div>
               </Link>
             </div>
           </div>
@@ -119,22 +119,22 @@ export default async function Landing() {
         <section className="px-5 py-16 bg-[rgb(var(--border))]/30">
           <div className="max-w-5xl mx-auto">
             <h2 className="text-3xl font-extrabold text-center mb-2">How Sub2Sub Works</h2>
-            <p className="text-center text-ink-500 mb-10">A free directory for voluntary creator discovery</p>
+            <p className="text-center text-ink-500 mb-10">Fair, transparent peer discovery powered by coins and verified watch duration</p>
             <div className="grid sm:grid-cols-3 gap-8">
               <div className="text-center">
                 <div className="size-12 rounded-full bg-brand-500 text-white grid place-items-center text-xl font-extrabold mx-auto mb-3">1</div>
-                <div className="font-semibold mb-1">Browse listings</div>
-                <div className="text-sm text-ink-500">Explore public videos and creator channels listed by their owners.</div>
+                <div className="font-semibold mb-1">Watch & Discover</div>
+                <div className="text-sm text-ink-500">Explore creator content, discover videos relevant to your interests, and participate in the creator community.</div>
               </div>
               <div className="text-center">
                 <div className="size-12 rounded-full bg-brand-500 text-white grid place-items-center text-xl font-extrabold mx-auto mb-3">2</div>
-                <div className="font-semibold mb-1">Choose what to visit</div>
-                <div className="text-sm text-ink-500">Visit a YouTube page only when the content interests you. Engagement is your choice.</div>
+                <div className="font-semibold mb-1">Discover & Connect</div>
+                <div className="text-sm text-ink-500">Find creators and channels relevant to your interests or niche and build genuine creator-to-creator connections.</div>
               </div>
               <div className="text-center">
                 <div className="size-12 rounded-full bg-brand-500 text-white grid place-items-center text-xl font-extrabold mx-auto mb-3">3</div>
-                <div className="font-semibold mb-1">List for free</div>
-                <div className="text-sm text-ink-500">Connect your channel to verify ownership, then share a channel or video listing.</div>
+                <div className="font-semibold mb-1">Promote Your Content</div>
+                <div className="text-sm text-ink-500">Use available campaign credits to promote eligible content through Sub2Sub&apos;s creator discovery network.</div>
               </div>
             </div>
           </div>

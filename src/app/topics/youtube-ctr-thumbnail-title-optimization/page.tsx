@@ -27,7 +27,7 @@ export default function YouTubeCTRThumbnailTitleOptimizationPage() {
           <li>Boost CTR to improve algorithm ranking</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">Testing and Iteration</h2>
-        <p>CTR optimization is an ongoing process. Test different thumbnail styles, colors, and title formats. Track your CTR in YouTube Studio and identify patterns. Use our <Link href="/tools/title-tag-generator" className="text-brand-500 hover:underline">title and tag generator</Link> to streamline your workflow. Sub2Sub does not offer or guarantee watch-time campaigns.</p>
+        <p>CTR optimization is an ongoing process. Test different thumbnail styles, colors, and title formats. Track your CTR in YouTube Studio and identify patterns. Use our <Link href="/tools/title-tag-generator" className="text-brand-500 hover:underline">title and tag generator</Link> to streamline your workflow. Combine strong CTR with verified watch time campaigns for maximum growth.</p>
       </div>
       <div className="text-center">
         <Link href="/youtube-thumbnail-maker" className="btn btn-secondary mr-2">Make Thumbnails</Link>

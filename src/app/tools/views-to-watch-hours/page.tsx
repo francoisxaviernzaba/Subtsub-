@@ -27,11 +27,11 @@ export default function ViewsToWatchHoursPage() {
           <li>Use video promotion to boost views and watch time</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">Boost Your Views</h2>
-        <p>This calculator is for planning only. Sub2Sub does not sell or guarantee views or watch time, and views do not necessarily qualify toward YouTube monetization requirements.</p>
+        <p>Once you know how many views you need, use SUB2SUB&apos;s <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link> to get real, verified views. Every view contributes to your watch time, bringing you closer to monetization.</p>
       </div>
       <div className="text-center">
         <Link href="/tools/watch-time-calculator" className="btn btn-secondary mr-2">Calculate Watch Time</Link>
-        <Link href="/s2s" className="btn btn-primary">Browse creator listings</Link>
+        <Link href="/pricing" className="btn btn-primary">Get Coins for Views</Link>
       </div>
     </div>
   );

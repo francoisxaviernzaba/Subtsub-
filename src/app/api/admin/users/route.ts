@@ -10,7 +10,7 @@ export async function GET() {
     const users = await prisma.user.findMany({
       orderBy: { createdAt: "desc" },
       take: 200,
-      select: { id: true, email: true, name: true, role: true, status: true, createdAt: true, updatedAt: true, lastSeenAt: true, bio: true, publicProfile: true, youtubeChannel: { select: { title: true, handle: true, thumbnailUrl: true, subscriberCount: true, verified: true } } },
+      select: { id: true, email: true, name: true, role: true, status: true, createdAt: true, updatedAt: true, lastSeenAt: true, xp: true, level: true, dailyStreak: true, totalEarned: true, bio: true, publicProfile: true, youtubeChannel: { select: { title: true, handle: true, thumbnailUrl: true, subscriberCount: true, verified: true } } },
     });
     return NextResponse.json({ users });
   } catch (e) {

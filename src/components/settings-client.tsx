@@ -163,11 +163,12 @@ function AccountForm({ user, onSaved }: { user: User; onSaved: () => void }) {
 }
 
 function NotificationSettings() {
-  const [prefs, setPrefs] = useState({ listings: true, account: true });
+  const [prefs, setPrefs] = useState({ rewards: true, campaigns: true, account: true });
   function toggle(k: keyof typeof prefs) { setPrefs((p) => ({ ...p, [k]: !p[k] })); }
   return (
     <div className="card p-5 space-y-3">
-      <Toggle label="Listing notifications" desc="Updates when your listings are published or changed" value={prefs.listings} onChange={() => toggle("listings")} />
+      <Toggle label="Reward notifications" desc="When you earn coins from verified tasks" value={prefs.rewards} onChange={() => toggle("rewards")} />
+      <Toggle label="Campaign updates" desc="Activations, completion, budget alerts" value={prefs.campaigns} onChange={() => toggle("campaigns")} />
       <Toggle label="Account events" desc="YouTube connection, security" value={prefs.account} onChange={() => toggle("account")} />
       <div className="text-[11px] text-ink-500">Preferences are stored locally for now; full backend persistence coming soon.</div>
     </div>
@@ -196,8 +197,8 @@ function SecurityPanel() {
       </div>
       <ul className="text-sm text-ink-500 list-disc pl-5 space-y-1">
         <li>All sensitive actions require a valid Google session.</li>
-        <li>YouTube channel ownership is verified before you can list a channel.</li>
-        <li>Directory listings are free and do not guarantee views or subscribers.</li>
+        <li>YouTube channel connection is permanent and cannot be changed to bypass rewards.</li>
+        <li>Coin balances are computed server-side from the ledger.</li>
       </ul>
     </div>
   );

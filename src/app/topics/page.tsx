@@ -19,8 +19,8 @@ export default function TopicsPage() {
         <h2 className="text-lg font-semibold text-ink-900">Featured Topics</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <Link href="/topics/youtube-subscriber-booster-guide" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
-            <div className="font-semibold">YouTube Subscriber Growth Guide</div>
-            <div className="text-xs text-ink-500 mt-1">Organic ideas for building an interested audience.</div>
+            <div className="font-semibold">YouTube Subscriber Booster Guide</div>
+            <div className="text-xs text-ink-500 mt-1">Strategies to boost your subscriber count safely.</div>
           </Link>
           <Link href="/topics/youtube-views-booster-retention-strategy" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
             <div className="font-semibold">YouTube Views Booster & Retention Strategy</div>
@@ -28,15 +28,15 @@ export default function TopicsPage() {
           </Link>
           <Link href="/topics/youtube-monetization-4000-watch-hours-blueprint" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
             <div className="font-semibold">YouTube Monetization Blueprint</div>
-            <div className="text-xs text-ink-500 mt-1">Understand watch-hour requirements and plan content.</div>
+            <div className="text-xs text-ink-500 mt-1">Reach 4000 watch hours and start earning.</div>
           </Link>
           <Link href="/topics/youtube-shorts-viral-algorithm-formula" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
             <div className="font-semibold">YouTube Shorts Viral Algorithm Formula</div>
             <div className="text-xs text-ink-500 mt-1">Understand and hack the Shorts algorithm.</div>
           </Link>
-          <Link href="/how-it-works" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
-            <div className="font-semibold">SUB2SUB Directory Guidelines</div>
-            <div className="text-xs text-ink-500 mt-1">How free listings and voluntary discovery work.</div>
+          <Link href="/topics/sub2sub-vs-sub4sub-safety-breakdown" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
+            <div className="font-semibold">Sub2Sub vs Sub4Sub Safety Breakdown</div>
+            <div className="text-xs text-ink-500 mt-1">Why SUB2SUB is safer for your channel.</div>
           </Link>
           <Link href="/topics/youtube-algorithm-secrets-deep-dive" className="block p-4 rounded-lg border border-gray-200 hover:border-brand-500 transition-colors">
             <div className="font-semibold">YouTube Algorithm Secrets Deep Dive</div>

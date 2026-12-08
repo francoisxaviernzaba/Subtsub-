@@ -23,7 +23,7 @@ export default function YouTubeMonetizationAfricaMobileMoneyPage() {
           <li>Focus on content that resonates locally</li>
           <li>Reach 4000 watch hours with strategic planning</li>
           <li>Use mobile money for payment withdrawals</li>
-          <li>Share your videos with audiences interested in the topic</li>
+          <li>Boost watch time with verified campaigns</li>
           <li>Explore brand deals and affiliate marketing</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">Growing in African Markets</h2>

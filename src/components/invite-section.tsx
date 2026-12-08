@@ -52,9 +52,9 @@ export function InviteSection({ userId }: { userId: string }) {
       <div className="card p-4">
         <div className="flex items-center gap-2 mb-2">
           <Gift className="text-brand-500" size={20} />
-          <div className="font-semibold">Invite creator friends</div>
+          <div className="font-semibold">Invite friends & earn coins</div>
         </div>
-        <p className="text-sm text-ink-500 mb-3">Generate a free invite link to help other creators discover the directory. Invites do not earn rewards.</p>
+        <p className="text-sm text-ink-500 mb-3">Generate an invite code and share it. You earn coins when your invitees sign up and connect YouTube.</p>
         <button onClick={generate} className="btn btn-primary">Generate invite code</button>
       </div>
     );
@@ -64,7 +64,7 @@ export function InviteSection({ userId }: { userId: string }) {
     <div className="card p-4">
       <div className="flex items-center gap-2 mb-2">
         <Gift className="text-brand-500" size={20} />
-        <div className="font-semibold">Invite creator friends</div>
+        <div className="font-semibold">Invite friends & earn coins</div>
       </div>
       <div className="flex items-center gap-2 mb-2">
         <div className="px-3 py-1.5 rounded-lg bg-[rgb(var(--border))] font-mono text-sm tracking-wider">{code}</div>

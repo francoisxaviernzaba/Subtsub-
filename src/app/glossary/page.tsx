@@ -35,7 +35,7 @@ export default function GlossaryPage() {
           </div>
           <div>
             <div className="font-semibold">Sub4Sub</div>
-            <p>A traditional practice where creators subscribe to each other&apos;s channels in exchange for a subscription back. Sub2Sub is a free discovery directory and does not offer subscription exchanges; see <Link href="/how-it-works" className="text-brand-500 hover:underline">how the directory works</Link>.</p>
+            <p>A traditional practice where creators subscribe to each other&apos;s channels in exchange for a subscription back. Often lacks verification and can harm channel health. Compare with <Link href="/sub2sub-vs-sub4sub" className="text-brand-500 hover:underline">Sub2Sub</Link>.</p>
           </div>
           <div>
             <div className="font-semibold">OAuth</div>

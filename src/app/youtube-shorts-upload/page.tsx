@@ -24,9 +24,10 @@ export default function YouTubeShortsUploadPage() {
           <li>Hook viewers in the first 3 seconds</li>
           <li>Use trending sounds and hashtags</li>
           <li>Optimize titles with our <Link href="/youtube-title-generator" className="text-brand-500 hover:underline">title generator</Link></li>
+          <li>Promote with verified view campaigns</li>
         </ul>
-        <h2 className="text-lg font-semibold text-ink-900">Share Your Shorts</h2>
-        <p>Share a Short with communities that are genuinely interested in its topic. SUB2SUB listings are for discovery only and do not guarantee views or influence YouTube&apos;s recommendations.</p>
+        <h2 className="text-lg font-semibold text-ink-900">Boost Your Shorts Performance</h2>
+        <p>Give your Shorts an initial boost with SUB2SUB&apos;s video promotion campaigns. Real creators will watch your shorts, increasing your view count and signaling quality to the algorithm. Combine this with strong thumbnails and titles for the best results. Explore our <Link href="/youtube-views" className="text-brand-500 hover:underline">YouTube views</Link> page to learn more.</p>
       </div>
       <div className="text-center">
         <Link href="/login" className="btn btn-primary">Start Uploading Shorts</Link>

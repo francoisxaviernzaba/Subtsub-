@@ -27,7 +27,7 @@ export default function YouTubeThumbnailMakerPage() {
           <li>Pair with title generator for full optimization</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">From Thumbnail to Growth</h2>
-        <p>A great thumbnail helps viewers understand a video, but your content must deliver on its promise. Use our <Link href="/tools/watch-time-calculator" className="text-brand-500 hover:underline">watch time calculator</Link> for estimates. Sub2Sub listings do not boost or guarantee views.</p>
+        <p>A great thumbnail gets the click, but your content keeps the viewer. Make sure your videos deliver on the promise of your thumbnail. Use our <Link href="/tools/watch-time-calculator" className="text-brand-500 hover:underline">watch time calculator</Link> to estimate how much watch time you need, and launch <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link> to boost your initial views.</p>
       </div>
       <div className="text-center">
         <Link href="/youtube-title-generator" className="btn btn-secondary mr-2">Generate Titles</Link>

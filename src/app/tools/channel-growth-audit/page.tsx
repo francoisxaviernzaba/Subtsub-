@@ -18,7 +18,7 @@ export default function ChannelGrowthAuditPage() {
         <h2 className="text-lg font-semibold text-ink-900">What the Audit Covers</h2>
         <p>The audit analyzes your channel&apos;s metadata, content strategy, thumbnail and title performance, upload frequency, and audience engagement. It checks for common issues like missing descriptions, poor tagging, and inconsistent branding. The result is a prioritized list of actions you can take to improve your channel&apos;s growth rate.</p>
         <h2 className="text-lg font-semibold text-ink-900">Taking Action on Audit Results</h2>
-        <p>After completing the audit, implement the recommended changes. Update your titles with our <Link href="/youtube-title-generator" className="text-brand-500 hover:underline">title generator</Link>, redesign thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>, and optimize your tags. Sub2Sub listings are for discovery only and do not guarantee growth.</p>
+        <p>After completing the audit, implement the recommended changes. Update your titles with our <Link href="/youtube-title-generator" className="text-brand-500 hover:underline">title generator</Link>, redesign thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>, and optimize your tags. Then, give your channel a boost with <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link> to accelerate growth.</p>
         <ul className="list-disc pl-5 space-y-1">
           <li>Comprehensive channel analysis</li>
           <li>Prioritized growth recommendations</li>

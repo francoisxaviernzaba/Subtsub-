@@ -20,6 +20,9 @@ export type Secrets = {
   youtubeClientSecret: string;
   tokenEncKey: string;
   adminEmails: string;
+  stripeSecretKey: string;
+  stripeWebhookSecret: string;
+  paymentProvider?: "mock" | "stripe";
   youtubeRedirectUri?: string;
 };
 
@@ -76,6 +79,9 @@ export function getSecrets(): Secrets {
     youtubeClientSecret: process.env.YOUTUBE_CLIENT_SECRET || "",
     tokenEncKey: process.env.TOKEN_ENC_KEY || "",
     adminEmails: process.env.ADMIN_EMAILS || "",
+    stripeSecretKey: process.env.STRIPE_SECRET_KEY || "",
+    stripeWebhookSecret: process.env.STRIPE_WEBHOOK_SECRET || "",
+    paymentProvider: (process.env.PAYMENT_PROVIDER as "mock" | "stripe") || "mock",
     youtubeRedirectUri: process.env.YOUTUBE_REDIRECT_URI,
   };
   // Override with blob if present and decrypts successfully
@@ -102,6 +108,9 @@ export function applySecrets(): void {
   if (s.youtubeClientSecret) process.env.YOUTUBE_CLIENT_SECRET = s.youtubeClientSecret;
   if (s.tokenEncKey) process.env.TOKEN_ENC_KEY = s.tokenEncKey;
   if (s.adminEmails) process.env.ADMIN_EMAILS = s.adminEmails;
+  if (s.stripeSecretKey) process.env.STRIPE_SECRET_KEY = s.stripeSecretKey;
+  if (s.stripeWebhookSecret) process.env.STRIPE_WEBHOOK_SECRET = s.stripeWebhookSecret;
+  if (s.paymentProvider) process.env.PAYMENT_PROVIDER = s.paymentProvider;
   if (!process.env.YOUTUBE_REDIRECT_URI && process.env.VERCEL_URL) {
     process.env.YOUTUBE_REDIRECT_URI = `https://${process.env.VERCEL_URL}/api/youtube/callback`;
   }

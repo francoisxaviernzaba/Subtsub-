@@ -9,7 +9,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     if (!u?.user?.id || u.user.role !== "ADMIN") throw new HttpError(403, "FORBIDDEN", "Admins only");
     const user = await prisma.user.findUnique({
       where: { id: params.id },
-      select: { id: true, email: true, name: true, role: true, status: true, createdAt: true, updatedAt: true, lastSeenAt: true, bio: true, publicProfile: true, youtubeChannel: true },
+      select: { id: true, email: true, name: true, role: true, status: true, createdAt: true, updatedAt: true, lastSeenAt: true, xp: true, level: true, dailyStreak: true, totalEarned: true, bio: true, publicProfile: true, youtubeChannel: true },
     });
     if (!user) throw new HttpError(404, "NOT_FOUND", "User not found");
     return NextResponse.json({ user });

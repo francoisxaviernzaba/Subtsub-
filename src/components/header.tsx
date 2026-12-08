@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { signOut } from "next-auth/react";
-import { Bell, Search, LogOut, Settings as SettingsIcon, User as UserIcon, Youtube, Shield, MessageSquare, Repeat } from "lucide-react";
+import { Bell, Coins, Search, LogOut, Settings as SettingsIcon, User as UserIcon, Youtube, Shield, Gift, Flame, Trophy, MessageSquare, Repeat } from "lucide-react";
+import { formatCoins } from "@/lib/utils";
 import { formatHandle } from "@/lib/format-handle";
 import { ThemeToggle } from "./theme-toggle";
 import { NotificationsPopover } from "./notifications-popover";
+import { LevelBadge } from "./level-badge";
 
 type User = { id: string; name: string | null; email: string | null; image: string | null; role: string };
 type YT = { id: string; title: string; handle: string | null; thumbnailUrl: string | null } | null;
 
-export function Header({ user, youtube }: { user: User; youtube: YT }) {
+export function Header({ user, balance, youtube, xp, dailyStreak }: { user: User; balance: number; youtube: YT; xp: number; dailyStreak: number }) {
   const [openMenu, setOpenMenu] = useState(false);
   const [openNotif, setOpenNotif] = useState(false);
   const [openSwitch, setOpenSwitch] = useState(false);
@@ -62,6 +64,19 @@ export function Header({ user, youtube }: { user: User; youtube: YT }) {
         </div>
 
         <div className="flex items-center gap-1.5">
+          <Link
+            href="/coins"
+            className="hidden sm:flex items-center gap-1.5 h-9 px-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-white text-sm font-semibold shadow-soft"
+          >
+            <Coins size={16} /> {formatCoins(balance)}
+          </Link>
+          <Link
+            href="/coins"
+            className="hidden md:flex items-center gap-1.5 h-9 px-3 rounded-full bg-white/70 border border-white/40 text-sm font-semibold hover:bg-white/90"
+          >
+            Buy coins
+          </Link>
+
           <button
             onClick={() => setOpenNotif((v) => !v)}
             className="relative size-9 grid place-items-center rounded-full hover:bg-white/60 dark:hover:bg-white/10"
@@ -108,6 +123,10 @@ export function Header({ user, youtube }: { user: User; youtube: YT }) {
             )}
           </div>
 
+          <Link href="/quests" className="hidden sm:flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-brand-600">
+            <Flame size={14} /> {dailyStreak > 0 && <span>{dailyStreak}</span>}
+          </Link>
+
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setOpenMenu((v) => !v)}
@@ -141,6 +160,7 @@ export function Header({ user, youtube }: { user: User; youtube: YT }) {
                     <div className="font-semibold text-sm truncate">{user.name || "User"}</div>
                     <div className="text-xs text-ink-500 truncate">{user.email}</div>
                   </div>
+                  <LevelBadge xp={xp} size="sm" />
                 </div>
                 <div className="border-t border-[rgb(var(--border))] my-1" />
                 <div className="px-3 py-2 text-xs">
@@ -163,6 +183,10 @@ export function Header({ user, youtube }: { user: User; youtube: YT }) {
                 <div className="border-t border-[rgb(var(--border))] my-1" />
                 <MenuLink href="/profile" icon={<UserIcon size={14} />}>Profile</MenuLink>
                 <MenuLink href="/support" icon={<MessageSquare size={14} />}>Support</MenuLink>
+                <MenuLink href="/quests" icon={<Flame size={14} />}>Daily Quests</MenuLink>
+                <MenuLink href="/leaderboard" icon={<Trophy size={14} />}>Leaderboard</MenuLink>
+                <MenuLink href="/invite" icon={<Gift size={14} />}>Invite & Earn</MenuLink>
+                <MenuLink href="/transactions" icon={<Coins size={14} />}>Transactions</MenuLink>
                 <MenuLink href="/settings" icon={<SettingsIcon size={14} />}>Settings</MenuLink>
                 {youtube && (
                   <MenuLink href="/settings#youtube" icon={<Youtube size={14} />}>YouTube</MenuLink>
