@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About — Sub2Sub",
-  description: "Sub2Sub is a verified creator growth and video discovery platform for YouTube creators.",
+  description: "SUB2SUB is a free directory for discovering and listing YouTube creators and videos.",
 };
 
 export default function AboutPage() {
@@ -11,27 +11,26 @@ export default function AboutPage() {
     <div className="max-w-3xl mx-auto space-y-4">
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">About Sub2Sub</h1>
-        <p className="text-sm text-ink-500 mt-1">Real creator growth. Real discovery. Real results.</p>
+        <p className="text-sm text-ink-500 mt-1">Free listings. Voluntary discovery. No engagement guarantees.</p>
       </div>
       <div className="card p-6 space-y-4 text-sm text-ink-500 leading-relaxed">
-        <p>Sub2Sub (2Sub) is a verified creator growth and video discovery platform built to help digital creators grow their YouTube channels through authentic engagement.</p>
-        <p>Our platform connects creators who want to discover new content with creators who want to promote their content. Every interaction is verified through the official YouTube Data API v3 to ensure real watch time and genuine subscriptions.</p>
+        <p>Sub2Sub (2Sub) is a free directory where creators can list YouTube channels and videos, and visitors can discover public content.</p>
+        <p>Creators verify ownership of a connected YouTube channel before listing content. Visitors choose whether to open or interact with listings; Sub2Sub does not guarantee engagement or growth.</p>
         <h2 className="text-lg font-semibold text-ink-900">Our Mission</h2>
-        <p>We believe in responsible creator growth. Unlike artificial engagement services that use bots and fake accounts, Sub2Sub creates a sustainable ecosystem where creators support each other with real views, real watch time, and real subscribers.</p>
-        <h2 className="text-lg font-semibold text-ink-900">How We Verify</h2>
-        <p>Every watch is verified for minimum duration. Every subscription is checked via YouTube&apos;s API. We never ask for your YouTube password — public channel verification.</p>
+        <p>We believe creator discovery should be clear and voluntary. Listings are provided for discovery only, and the platform does not sell or reward views, watch time, subscriptions, likes, or comments.</p>
+        <h2 className="text-lg font-semibold text-ink-900">Ownership and Privacy</h2>
+        <p>Channel ownership is checked when creators make listings. We never ask for your YouTube password. Opening or interacting with content is not tracked as a reward task.</p>
         <h2 className="text-lg font-semibold text-ink-900">Platform Features</h2>
         <ul className="list-disc pl-5 space-y-1">
-          <li>Video view campaigns with verified watch duration</li>
-          <li>Subscriber campaigns with real API verification</li>
-          <li>Coin-based economy for fair exchange</li>
-          <li>Daily quests, streaks, and leaderboards</li>
-          <li>Multi-platform discovery (YouTube, TikTok, Instagram)</li>
+          <li>Free creator and video listings</li>
+          <li>Public directory for voluntary discovery</li>
+          <li>Listing controls for creators</li>
+          <li>No paid promotion or engagement rewards</li>
           <li>Free creator tools and calculators</li>
         </ul>
       </div>
       <div className="text-center">
-        <Link href="/login" className="btn btn-primary">Join Sub2Sub Free</Link>
+        <Link href="/s2s" className="btn btn-primary">Browse the directory</Link>
       </div>
     </div>
   );

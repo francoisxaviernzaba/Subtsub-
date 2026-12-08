@@ -1,13 +1,10 @@
-import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
-import { LevelBadge } from "@/components/level-badge";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
 export default async function PublicProfilePage({ params }: { params: { username: string } }) {
-  const u = await auth();
   const user = await prisma.user.findFirst({
     where: { username: params.username },
     select: {
@@ -16,13 +13,8 @@ export default async function PublicProfilePage({ params }: { params: { username
       image: true,
       bio: true,
       publicProfile: true,
-      xp: true,
-      level: true,
-      dailyStreak: true,
-      totalEarned: true,
-      createdAt: true,
       youtubeChannel: {
-        select: { title: true, handle: true, thumbnailUrl: true, subscriberCount: true },
+        select: { youtubeId: true, title: true, handle: true, thumbnailUrl: true },
       },
     },
   });
@@ -31,13 +23,10 @@ export default async function PublicProfilePage({ params }: { params: { username
     notFound();
   }
 
-  const campaigns = await prisma.campaign.count({
-    where: { ownerId: user.id, status: "ACTIVE" },
-  });
-
-  const completions = await prisma.taskCompletion.count({
-    where: { userId: user.id, state: "VERIFIED" },
-  });
+  const [activeListings, videoListings] = await Promise.all([
+    prisma.campaign.count({ where: { ownerId: user.id, status: "ACTIVE" } }),
+    prisma.campaign.count({ where: { ownerId: user.id, type: "VIDEO_VIEW", status: "ACTIVE" } }),
+  ]);
 
   return (
     <div className="max-w-2xl mx-auto space-y-4">
@@ -47,10 +36,7 @@ export default async function PublicProfilePage({ params }: { params: { username
             {user.image ? <img src={user.image} alt="" className="size-full object-cover" /> : <div className="size-full grid place-items-center text-2xl font-bold">{(user.name || "U")[0]?.toUpperCase()}</div>}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold">{user.name}</h1>
-              <LevelBadge xp={user.xp} size="sm" />
-            </div>
+            <h1 className="text-xl font-bold">{user.name}</h1>
             {user.bio && <p className="text-sm text-ink-500 mt-1">{user.bio}</p>}
             {user.youtubeChannel && (
               <div className="mt-2 flex items-center gap-2 chip">
@@ -60,21 +46,28 @@ export default async function PublicProfilePage({ params }: { params: { username
             )}
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-3 mt-6">
+        <div className="grid grid-cols-2 gap-3 mt-6">
           <div className="text-center">
-            <div className="text-lg font-extrabold">{user.level}</div>
-            <div className="text-xs text-ink-500">Level</div>
+            <div className="text-lg font-extrabold">{activeListings}</div>
+            <div className="text-xs text-ink-500">Active listings</div>
           </div>
           <div className="text-center">
-            <div className="text-lg font-extrabold">{user.totalEarned.toLocaleString()}</div>
-            <div className="text-xs text-ink-500">Coins Earned</div>
-          </div>
-          <div className="text-center">
-            <div className="text-lg font-extrabold">{completions}</div>
-            <div className="text-xs text-ink-500">Tasks Done</div>
+            <div className="text-lg font-extrabold">{videoListings}</div>
+            <div className="text-xs text-ink-500">Video listings</div>
           </div>
         </div>
+        {user.youtubeChannel && (
+          <a
+            href={`https://www.youtube.com/channel/${user.youtubeChannel.youtubeId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-outline mt-4"
+          >
+            View YouTube channel
+          </a>
+        )}
       </div>
+      <div className="text-center"><Link href="/s2s" className="text-sm text-brand-600 hover:underline">Browse creator listings</Link></div>
     </div>
   );
 }

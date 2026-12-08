@@ -24,10 +24,10 @@ export default function YouTubeAlgorithmSecretsDeepDivePage() {
           <li>CTR determines initial impression performance</li>
           <li>Engagement signals content quality</li>
           <li>Viewer satisfaction drives long-term growth</li>
-          <li>Verified watch time campaigns boost signals</li>
+          <li>Viewer satisfaction depends on matching content to audience expectations</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">Winning the Algorithm</h2>
-        <p>Create content that keeps viewers watching. Use strong titles and thumbnails to improve CTR. Encourage engagement by asking questions and responding to comments. Use our <Link href="/tools/watch-time-calculator" className="text-brand-500 hover:underline">watch time calculator</Link> to plan your content, and boost your signals with <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link>.</p>
+        <p>Create content that keeps viewers watching. Use strong titles and thumbnails to improve CTR. Encourage engagement by asking questions and responding to comments. Use our <Link href="/tools/watch-time-calculator" className="text-brand-500 hover:underline">watch time calculator</Link> to plan your content. Directory listings do not influence or guarantee YouTube recommendations.</p>
       </div>
       <div className="text-center">
         <Link href="/youtube-growth" className="btn btn-secondary mr-2">Growth Strategies</Link>

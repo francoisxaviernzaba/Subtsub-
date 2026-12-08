@@ -34,9 +34,6 @@ function main() {
       youtubeClientSecret: "",
       tokenEncKey: "openssl-rand-base64-32",
       adminEmails: "you@gmail.com",
-      stripeSecretKey: "",
-      stripeWebhookSecret: "",
-      paymentProvider: "mock",
     };
     writeFileSync(PATH, JSON.stringify(template, null, 2));
     console.log(`Template written to ${PATH}. Fill in your real values, then re-run.\n`);

@@ -27,7 +27,7 @@ export default function YouTubeTagGeneratorPage() {
           <li>Combine with title optimization for best results</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">More Optimization Tools</h2>
-        <p>Tags are just one part of YouTube SEO. Pair them with strong titles using our <Link href="/youtube-title-generator" className="text-brand-500 hover:underline">title generator</Link>, eye-catching thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>, and strategic campaigns with <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion</Link>.</p>
+        <p>Tags are just one part of YouTube SEO. Pair them with strong titles using our <Link href="/youtube-title-generator" className="text-brand-500 hover:underline">title generator</Link> and eye-catching thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>. Sub2Sub directory listings do not guarantee views or rankings.</p>
       </div>
       <div className="text-center">
         <Link href="/tools/title-tag-generator" className="btn btn-primary">Generate Tags Now</Link>

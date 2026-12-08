@@ -17,9 +17,9 @@ export function generateMetadata(): Metadata {
   const pathname = headers().get("x-pathname") || "/";
 
   return {
-    title: { default: "SUB2SUB — Earn coins, grow your channel", template: "%s · SUB2SUB" },
+    title: { default: "SUB2SUB — Free creator discovery directory", template: "%s · SUB2SUB" },
     description:
-      "Watch boosted videos, subscribe to boosted channels, and earn coins. Spend coins to boost your own YouTube presence.",
+      "Discover YouTube creators and share your channel or videos in a free directory. Listings never guarantee views, subscribers, or other engagement.",
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sub2sub.com"),
     alternates: { canonical: pathname },
     icons: {
@@ -29,10 +29,10 @@ export function generateMetadata(): Metadata {
     manifest: "/manifest.json",
     openGraph: {
       title: "SUB2SUB",
-      description: "Watch. Subscribe. Earn. Boost.",
+      description: "Free creator and video discovery directory.",
       type: "website",
     },
-    twitter: { card: "summary_large_image", title: "SUB2SUB", description: "Watch. Subscribe. Earn. Boost." },
+    twitter: { card: "summary_large_image", title: "SUB2SUB", description: "Free creator and video discovery directory." },
     robots: { index: true, follow: true },
   };
 }
@@ -48,16 +48,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
-  const balance = session?.user?.id
-    ? await prisma.coinTransaction
-        .aggregate({ where: { userId: session.user.id }, _sum: { deltaCoins: true } })
-        .then((r) => r._sum.deltaCoins ?? 0)
-    : 0;
   const ytChannel = session?.user?.id
     ? await prisma.youTubeChannel.findUnique({ where: { userId: session.user.id } })
-    : null;
-  const userGamification = session?.user?.id
-    ? await prisma.user.findUnique({ where: { id: session.user.id }, select: { xp: true, dailyStreak: true } })
     : null;
 
   return (
@@ -94,10 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   image: session.user.image ?? null,
                   role: session.user.role,
                 }}
-                balance={balance}
                 youtube={ytChannel ? { id: ytChannel.id, title: ytChannel.title, handle: ytChannel.handle, thumbnailUrl: ytChannel.thumbnailUrl } : null}
-                xp={userGamification?.xp ?? 0}
-                dailyStreak={userGamification?.dailyStreak ?? 0}
               />
             )}
             <main className="px-3 sm:px-5 pb-24 md:pb-8 pt-4">{children}</main>

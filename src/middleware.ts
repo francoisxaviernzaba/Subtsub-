@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 // Routes that require authentication. Everything else is public.
-const PROTECTED_PATHS = ["/s2s", "/boost", "/coins", "/settings", "/profile", "/transactions", "/quests", "/invite", "/support", "/leaderboard", "/admin", "/u/"];
+const PROTECTED_PATHS = ["/s2s", "/boost", "/settings", "/profile", "/invite", "/support", "/admin", "/u/"];
 const PROTECTED_API_PREFIXES = ["/api/me", "/api/discover", "/api/tasks", "/api/campaigns", "/api/boost", "/api/notifications", "/api/payments/create", "/api/admin", "/api/gamification", "/api/invite", "/api/account", "/api/youtube/connect", "/api/youtube/lookup"];
 
 export function middleware(req: NextRequest) {

@@ -18,7 +18,7 @@ const posts = [
   {
     slug: "is-sub4sub-safe",
     title: "Is Sub4Sub Safe? The Truth About YouTube Growth",
-    excerpt: "Discover why SUB2SUB is a safe and effective alternative to traditional sub4sub methods.",
+    excerpt: "Learn the difference between subscription exchanges and a free creator discovery directory.",
     date: "2026-09-03",
     readTime: "4 min read",
   },
@@ -53,7 +53,7 @@ const posts = [
   {
     slug: "sub2sub-vs-sub4sub",
     title: "SUB2SUB vs Sub4Sub: Which is Better?",
-    excerpt: "Compare SUB2SUB and traditional sub4sub methods to find the best YouTube growth strategy for you.",
+    excerpt: "Understand that SUB2SUB is a directory, not a subscription exchange or growth guarantee.",
     date: "2026-09-03",
     readTime: "5 min read",
   },

@@ -1,380 +1,303 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Coins, Eye, Users, Pause, Play, Trash2, Youtube, ExternalLink, Loader2, CheckCircle2, X } from "lucide-react";
-import Link from "next/link";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ExternalLink, Loader2, Plus, Users, Video } from "lucide-react";
 import { toast } from "./toast";
-import { formatCoins, formatNumber, timeAgo } from "@/lib/utils";
-import { formatHandle } from "@/lib/format-handle";
+import { timeAgo } from "@/lib/utils";
 
-type YT = { id: string; youtubeId: string; title: string; handle: string | null; thumbnailUrl: string | null } | null;
-type Campaign = {
-  id: string; type: "VIDEO_VIEW" | "SUBSCRIBER"; status: string; title: string;
-  rewardPerAction: number; totalBudget: number; spentBudget: number; maxActions: number; completedActions: number;
-  createdAt: string; youtubeVideoId: string | null; youtubeChannelId: string | null;
-};
-type Settings = {
-  viewRewardCoins: number; minWatchSeconds: number; subscribeRewardCoins: number;
-  minBudget: number; maxBudget: number; minRewardPerAction: number; maxRewardPerAction: number;
-  coinPackages: { coins: number; amountCents: number; currency: string }[];
-  adminEmails: string[];
-  enforceChannelPermanence: boolean;
+type YouTubeChannel = {
+  id: string;
+  youtubeId: string;
+  title: string;
+  handle: string | null;
+  thumbnailUrl: string | null;
 };
 
-export function BoostClient({ balance, connected, youtube, settings, campaigns }: { balance: number; connected: boolean; youtube: YT; settings: Settings; campaigns: Campaign[] }) {
+type Listing = {
+  id: string;
+  type: "VIDEO_VIEW" | "SUBSCRIBER";
+  status: string;
+  title: string;
+  createdAt: string;
+  youtubeVideoId: string | null;
+  youtubeChannelId: string | null;
+  thumbnailUrl: string | null;
+};
+
+type VideoPreview = {
+  id: string;
+  title: string;
+  thumbnail: string | null;
+  channelTitle: string | null;
+};
+
+export function BoostClient({
+  connected,
+  youtube,
+  listings,
+}: {
+  connected: boolean;
+  youtube: YouTubeChannel | null;
+  listings: Listing[];
+}) {
   const router = useRouter();
-  const [tab, setTab] = useState<"VIDEO_VIEW" | "SUBSCRIBER">("VIDEO_VIEW");
-  const [subsModal, setSubsModal] = useState<{ open: boolean; campaignId: string | null }>({ open: false, campaignId: null });
-  const [subsData, setSubsData] = useState<{ subscribers: any[]; campaign: any } | null>(null);
-  const [subsLoading, setSubsLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<"video" | "channel">("video");
+  const [videoUrl, setVideoUrl] = useState("");
+  const [preview, setPreview] = useState<VideoPreview | null>(null);
+  const [checkingVideo, setCheckingVideo] = useState(false);
+  const [creating, setCreating] = useState(false);
+  const [busyListingId, setBusyListingId] = useState<string | null>(null);
 
-  async function loadSubscribers(campaignId: string) {
-    setSubsLoading(true);
-    const r = await fetch(`/api/boost/campaigns/${campaignId}/subscribers`);
-    setSubsLoading(false);
-    if (r.ok) {
-      const j = await r.json();
-      setSubsData(j);
+  const channelListingExists = listings.some(
+    (listing) => listing.type === "SUBSCRIBER" && ["ACTIVE", "PAUSED"].includes(listing.status),
+  );
+
+  async function checkVideo() {
+    setCheckingVideo(true);
+    setPreview(null);
+    try {
+      const response = await fetch("/api/youtube/lookup-video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: videoUrl }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: "Video not found", description: result?.error?.message || "Check the URL and try again.", variant: "error" });
+        return;
+      }
+      setPreview({
+        id: result.video.id,
+        title: result.video.title,
+        thumbnail: result.video.thumbnail || null,
+        channelTitle: result.video.channelTitle || null,
+      });
+    } catch {
+      toast({ title: "Could not check video", description: "Check your connection and try again.", variant: "error" });
+    } finally {
+      setCheckingVideo(false);
     }
   }
 
-  if (!connected) {
-    return (
-      <div className="card p-8 text-center">
-        <Youtube className="mx-auto" size={32} />
-        <h3 className="mt-3 font-semibold text-lg">Connect your YouTube channel first</h3>
-        <p className="text-sm text-ink-500 mt-1">To create boost campaigns, you must verify ownership of a YouTube channel.</p>
-        <Link href="/settings#youtube" className="btn btn-primary mt-4 inline-flex">Connect YouTube</Link>
-      </div>
-    );
+  async function createVideoListing() {
+    if (!preview) return;
+    setCreating(true);
+    try {
+      const response = await fetch("/api/campaigns/video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ videoUrl }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: "Could not create listing", description: result?.error?.message || "Please try again.", variant: "error" });
+        return;
+      }
+      toast({ title: "Video listed", description: "Your free listing is now available in Discover." });
+      setVideoUrl("");
+      setPreview(null);
+      router.refresh();
+    } catch {
+      toast({ title: "Could not create listing", description: "Check your connection and try again.", variant: "error" });
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  async function createChannelListing() {
+    if (!youtube || channelListingExists) return;
+    setCreating(true);
+    try {
+      const response = await fetch("/api/campaigns/subscriber", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ targetChannelId: youtube.youtubeId }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: "Could not list channel", description: result?.error?.message || "Please try again.", variant: "error" });
+        return;
+      }
+      toast({ title: "Channel listed", description: "Your free listing is now available in Discover." });
+      router.refresh();
+    } catch {
+      toast({ title: "Could not list channel", description: "Check your connection and try again.", variant: "error" });
+    } finally {
+      setCreating(false);
+    }
+  }
+
+  async function updateListingStatus(listing: Listing, status: "ACTIVE" | "PAUSED" | "CANCELLED") {
+    setBusyListingId(listing.id);
+    try {
+      const response = await fetch(`/api/campaigns/${listing.id}/status`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        toast({ title: "Could not update listing", description: result?.error?.message || "Please try again.", variant: "error" });
+        return;
+      }
+      toast({ title: status === "CANCELLED" ? "Listing removed" : "Listing updated" });
+      router.refresh();
+    } catch {
+      toast({ title: "Could not update listing", description: "Check your connection and try again.", variant: "error" });
+    } finally {
+      setBusyListingId(null);
+    }
   }
 
   return (
-    <div className="grid lg:grid-cols-3 gap-4">
-      <div className="lg:col-span-2 card p-4 sm:p-5">
-        <div className="flex gap-1 p-1 bg-[rgb(var(--border))]/40 rounded-xl w-fit">
-          <TabBtn active={tab === "VIDEO_VIEW"} onClick={() => setTab("VIDEO_VIEW")}><Eye size={14} /> Video boost</TabBtn>
-          <TabBtn active={tab === "SUBSCRIBER"} onClick={() => setTab("SUBSCRIBER")}><Users size={14} /> Subscriber boost</TabBtn>
+    <div className="space-y-6">
+      <section className="card overflow-hidden">
+        <div className="flex border-b border-[rgb(var(--border))]">
+          <button
+            type="button"
+            className={`flex-1 px-4 py-3 text-sm font-semibold ${activeTab === "video" ? "text-primary border-b-2 border-primary" : "text-ink-500"}`}
+            onClick={() => setActiveTab("video")}
+          >
+            <span className="inline-flex items-center gap-2"><Video size={16} /> Video</span>
+          </button>
+          <button
+            type="button"
+            className={`flex-1 px-4 py-3 text-sm font-semibold ${activeTab === "channel" ? "text-primary border-b-2 border-primary" : "text-ink-500"}`}
+            onClick={() => setActiveTab("channel")}
+          >
+            <span className="inline-flex items-center gap-2"><Users size={16} /> Channel</span>
+          </button>
         </div>
-        <div className="mt-5">
-          {tab === "VIDEO_VIEW" ? <VideoWizard settings={settings} balance={balance} /> : <SubscriberWizard settings={settings} balance={balance} youtube={youtube} />}
-        </div>
-      </div>
-      <div className="space-y-3">
-        <div className="card p-4">
-          <div className="text-sm text-ink-500">Your balance</div>
-          <div className="text-2xl font-extrabold flex items-center gap-1.5"><Coins size={20} className="text-amber-500" /> {formatCoins(balance)}</div>
-        </div>
-        <div className="card p-4">
-          <div className="text-sm font-semibold mb-2">Your campaigns</div>
-          {campaigns.length === 0 ? (
-            <div className="text-sm text-ink-500">No campaigns yet</div>
-          ) : (
-            <div className="space-y-2 max-h-96 overflow-auto scroll-thin">
-              {campaigns.map((c) => <CampaignRow key={c.id} c={c} onChange={() => router.refresh()} onViewSubs={(id) => { setSubsModal({ open: true, campaignId: id }); loadSubscribers(id); }} />)}
-            </div>
-          )}
-        </div>
-      </div>
-      {subsModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={() => setSubsModal({ open: false, campaignId: null })}>
-          <div className="card p-0 w-full max-w-lg max-h-[80vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="p-4 border-b border-[rgb(var(--border))] flex items-center justify-between">
+        <div className="p-4 sm:p-6">
+          {activeTab === "video" ? (
+            <div className="space-y-4">
               <div>
-                <h3 className="font-semibold">Campaign subscribers</h3>
-                <p className="text-xs text-ink-500">Live verification via YouTube API</p>
+                <h2 className="text-lg font-bold">List a YouTube video</h2>
+                <p className="text-sm text-ink-500">Share a public video for free. Listing it does not buy or guarantee views.</p>
               </div>
-              <button onClick={() => setSubsModal({ open: false, campaignId: null })} className="btn btn-ghost h-8 w-8 p-0"><X size={16} /></button>
-            </div>
-            <div className="p-4 overflow-auto flex-1">
-              {subsLoading ? (
-                <div className="flex justify-center py-8"><Loader2 className="animate-spin" size={24} /></div>
-              ) : subsData?.subscribers?.length === 0 ? (
-                <div className="text-sm text-ink-500 text-center py-8">No subscribers yet</div>
-              ) : (
-                <div className="space-y-2">
-                  {subsData?.subscribers.map((s) => (
-                    <div key={s.id} className="flex items-center gap-3 p-2 rounded-lg border border-[rgb(var(--border))]">
-                      <div className="size-8 rounded-full bg-[rgb(var(--border))] flex-shrink-0">
-                        {s.userImage && <img src={s.userImage} alt="" className="size-full object-cover rounded-full" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium truncate">{s.userName || s.userEmail}</div>
-                        <div className="text-xs text-ink-500">{s.state} · {s.verifiedAt ? timeAgo(s.verifiedAt) : "—"}</div>
-                      </div>
-                      <div className="text-right">
-                        {s.state === "VERIFIED" && (
-                          <span className={`text-xs font-semibold ${s.liveVerified === true ? "text-emerald-600" : s.liveVerified === false ? "text-rose-600" : "text-amber-600"}`}>
-                            {s.liveVerified === true ? "Still subscribed" : s.liveVerified === false ? "Unsubscribed" : "Checking…"}
-                          </span>
-                        )}
-                        {s.state === "REVOKED" && <span className="text-xs text-rose-600">Revoked</span>}
-                      </div>
-                    </div>
-                  ))}
+              {!connected && (
+                <p className="rounded-xl border border-[rgb(var(--border))] p-3 text-sm text-ink-500">
+                  Connect your YouTube channel in Settings before listing one of your videos.
+                </p>
+              )}
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="url"
+                  className="input flex-1"
+                  placeholder="https://www.youtube.com/watch?v=..."
+                  value={videoUrl}
+                  onChange={(event) => {
+                    setVideoUrl(event.target.value);
+                    setPreview(null);
+                  }}
+                />
+                <button type="button" className="btn btn-outline" onClick={() => void checkVideo()} disabled={!connected || !videoUrl.trim() || checkingVideo}>
+                  {checkingVideo ? <Loader2 className="animate-spin" size={16} /> : "Check video"}
+                </button>
+              </div>
+              {preview && (
+                <div className="flex flex-col sm:flex-row gap-4 rounded-xl border border-[rgb(var(--border))] p-3">
+                  {preview.thumbnail && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={preview.thumbnail} alt="" className="w-full sm:w-40 rounded-lg object-cover" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold">{preview.title}</p>
+                    <p className="mt-1 text-sm text-ink-500">{preview.channelTitle}</p>
+                    <button type="button" className="btn btn-primary mt-3" onClick={() => void createVideoListing()} disabled={creating}>
+                      {creating ? <Loader2 className="animate-spin" size={16} /> : <Plus size={16} />}
+                      List for free
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function TabBtn({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={`px-3 h-9 rounded-lg text-sm font-semibold flex items-center gap-1.5 ${active ? "bg-white shadow-soft text-ink-900" : "text-ink-500"}`}>
-      {children}
-    </button>
-  );
-}
-
-function VideoWizard({ settings, balance }: { settings: Settings; balance: number }) {
-  const [url, setUrl] = useState("");
-  const [views, setViews] = useState<number>(50);
-  const [submitting, setSubmitting] = useState(false);
-  const [preview, setPreview] = useState<{ id: string; title: string; thumbnail: string; channelTitle: string; durationSec: number } | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-
-  // Coin cost is fixed by admin (settings.viewRewardCoins per view)
-  const reward = settings.viewRewardCoins;
-  const budget = views * reward;
-
-  async function lookup() {
-    setErr(null); setPreview(null);
-    if (!url) { setErr("Paste a YouTube video URL"); return; }
-    const r = await fetch("/api/youtube/lookup-video", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url }) });
-    const j = await r.json();
-    if (!r.ok) { setErr(j?.error?.message || "Invalid URL"); return; }
-    setPreview(j.video);
-  }
-
-  async function submit() {
-    setSubmitting(true); setErr(null);
-    try {
-      const r = await fetch("/api/campaigns/video", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url, views }),
-      });
-      const j = await r.json();
-      if (!r.ok) {
-        const msg = j?.error?.message || "Failed";
-        if (j?.error?.code === "DUPLICATE_CAMPAIGN") {
-          toast({ title: "Campaign already exists", description: msg, variant: "error" });
-        }
-        setErr(msg);
-        return;
-      }
-      toast({ title: "Campaign created", description: "Your video is now in the discovery feed.", variant: "success" });
-      window.location.reload();
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  const valid = url && views >= 1 && views <= 1_000_000 && budget >= settings.minBudget && budget <= settings.maxBudget && budget <= balance && preview;
-
-  return (
-    <div className="space-y-4">
-      <div>
-        <label className="text-sm font-medium">YouTube video URL</label>
-        <div className="mt-1 flex gap-2">
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://www.youtube.com/watch?v=..." className="input" />
-          <button onClick={lookup} className="btn btn-outline">Lookup</button>
-        </div>
-      </div>
-      {preview && (
-        <div className="card p-3 flex gap-3">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={preview.thumbnail} alt="" className="w-32 rounded-lg" />
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold line-clamp-2">{preview.title}</div>
-            <div className="text-xs text-ink-500 mt-1">{preview.channelTitle} · {Math.round(preview.durationSec / 60)}m</div>
-            <div className="text-[11px] text-emerald-600 mt-0.5">✓ Video verified via YouTube API</div>
-          </div>
-        </div>
-      )}
-
-      <div>
-        <label className="text-sm font-medium">How many views do you want?</label>
-        <input
-          type="number"
-          min={1}
-          value={views}
-          onChange={(e) => setViews(Math.max(1, Number(e.target.value) || 0))}
-          className="input mt-1"
-        />
-        <div className="text-[11px] text-ink-500 mt-1">Min 1, max 1,000,000</div>
-      </div>
-
-      <div className="card p-3 bg-[rgb(var(--border))]/30 space-y-1">
-        <div className="text-sm flex items-center justify-between">
-          <span className="text-ink-500">Cost per view</span>
-          <span className="font-semibold">{formatCoins(reward)} 🪙</span>
-        </div>
-        <div className="text-sm flex items-center justify-between">
-          <span className="text-ink-500">Total cost</span>
-          <span className="font-extrabold text-base">{formatCoins(budget)} 🪙</span>
-        </div>
-        <div className="text-[11px] text-ink-500 pt-1 border-t border-[rgb(var(--border))]">
-          Viewers must watch at least {settings.minWatchSeconds}s in-app to earn their reward. Watch time is verified by YouTube IFrame API and resets on pause/buffer/seek.
-        </div>
-      </div>
-
-      {budget > balance && <div className="text-sm text-rose-600">You need {formatCoins(budget - balance)} more coins. <Link className="underline" href="/coins">Buy coins</Link></div>}
-      {err && <div className="text-sm text-rose-600">{err}</div>}
-
-      <button onClick={submit} disabled={!valid || submitting} className="btn btn-primary w-full">
-        {submitting ? <Loader2 size={14} className="animate-spin" /> : <Eye size={14} />} Create campaign ({formatCoins(budget)} 🪙)
-      </button>
-    </div>
-  );
-}
-
-function SubscriberWizard({ settings, balance, youtube }: { settings: Settings; balance: number; youtube: YT }) {
-  const [subs, setSubs] = useState<number>(10);
-  const [submitting, setSubmitting] = useState(false);
-  const [err, setErr] = useState<string | null>(null);
-
-  const reward = settings.subscribeRewardCoins;
-  const budget = subs * reward;
-
-  const preview = youtube?.youtubeId
-    ? { id: youtube.youtubeId, title: youtube.title, thumbnail: youtube.thumbnailUrl ?? "", handle: youtube.handle }
-    : null;
-
-  async function submit() {
-    if (!preview) return;
-    setSubmitting(true); setErr(null);
-    try {
-      const r = await fetch("/api/campaigns/subscriber", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ targetChannelId: preview.id, targetSubscribers: subs }),
-      });
-      const j = await r.json();
-      if (!r.ok) {
-        const msg = j?.error?.message || "Failed";
-        if (j?.error?.code === "DUPLICATE_CAMPAIGN") {
-          toast({ title: "Campaign already exists", description: msg, variant: "error" });
-        }
-        setErr(msg);
-        return;
-      }
-      toast({ title: "Campaign created", description: "Your S2S campaign is live.", variant: "success" });
-      window.location.reload();
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  const valid = !!preview && subs >= 1 && subs <= 100000 && budget >= settings.minBudget && budget <= settings.maxBudget && budget <= balance;
-
-  return (
-    <div className="space-y-4">
-      {/* Connected-channel preview — auto-filled, no paste */}
-      <div>
-        <label className="text-sm font-medium">Target channel</label>
-        <div className="mt-1 card p-3 flex gap-3 items-center bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 border-emerald-200">
-          {preview?.thumbnail ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={preview.thumbnail} alt="" className="size-12 rounded-full" />
           ) : (
-            <div className="size-12 rounded-full bg-[rgb(var(--border))] animate-pulse" />
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-lg font-bold">List your channel</h2>
+                <p className="text-sm text-ink-500">Share your connected YouTube channel in the free creator directory.</p>
+              </div>
+              {!connected || !youtube ? (
+                <div className="rounded-xl border border-[rgb(var(--border))] p-4">
+                  <p className="text-sm text-ink-500">Connect a YouTube channel in your profile before listing it.</p>
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 rounded-xl border border-[rgb(var(--border))] p-3">
+                  {youtube.thumbnailUrl && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={youtube.thumbnailUrl} alt="" className="size-14 rounded-full object-cover" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold truncate">{youtube.title}</p>
+                    {youtube.handle && <p className="text-sm text-ink-500">{youtube.handle}</p>}
+                  </div>
+                  <button type="button" className="btn btn-primary" onClick={() => void createChannelListing()} disabled={creating || channelListingExists}>
+                    {creating ? <Loader2 className="animate-spin" size={16} /> : <Plus size={16} />}
+                    {channelListingExists ? "Already listed" : "List for free"}
+                  </button>
+                </div>
+              )}
+            </div>
           )}
-          <div className="min-w-0 flex-1">
-            <div className="font-semibold truncate">{preview?.title || youtube?.title || "Your channel"}</div>
-            <div className="text-xs text-ink-500">{formatHandle(preview?.handle || youtube?.handle) || ""}</div>
+        </div>
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="text-lg font-bold">Your listings</h2>
+          <p className="text-sm text-ink-500">Pause a listing to hide it, or remove it when you no longer want it shown.</p>
+        </div>
+        {listings.length === 0 ? (
+          <div className="card p-6 text-center text-sm text-ink-500">You have not created any listings yet.</div>
+        ) : (
+          <div className="space-y-3">
+            {listings.map((listing) => {
+              const isVideo = listing.type === "VIDEO_VIEW";
+              const href = isVideo && listing.youtubeVideoId
+                ? `https://www.youtube.com/watch?v=${listing.youtubeVideoId}`
+                : listing.youtubeChannelId
+                  ? `https://www.youtube.com/channel/${listing.youtubeChannelId}`
+                  : null;
+              const busy = busyListingId === listing.id;
+              return (
+                <article key={listing.id} className="card flex flex-col sm:flex-row sm:items-center gap-3 p-4">
+                  <div className="size-10 shrink-0 rounded-xl bg-[rgb(var(--border))] grid place-items-center">
+                    {isVideo ? <Video size={18} /> : <Users size={18} />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold truncate">{listing.title}</p>
+                    <p className="text-xs text-ink-500">{isVideo ? "Video" : "Channel"} · {listing.status.toLowerCase()} · listed {timeAgo(listing.createdAt)}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {href && (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                        <ExternalLink size={14} /> Open
+                      </a>
+                    )}
+                    {listing.status === "ACTIVE" && (
+                      <button type="button" className="btn btn-outline" disabled={busy} onClick={() => void updateListingStatus(listing, "PAUSED")}>
+                        {busy ? <Loader2 className="animate-spin" size={14} /> : "Pause"}
+                      </button>
+                    )}
+                    {listing.status === "PAUSED" && (
+                      <button type="button" className="btn btn-outline" disabled={busy} onClick={() => void updateListingStatus(listing, "ACTIVE")}>
+                        {busy ? <Loader2 className="animate-spin" size={14} /> : "Publish"}
+                      </button>
+                    )}
+                    {["ACTIVE", "PAUSED"].includes(listing.status) && (
+                      <button type="button" className="btn btn-outline text-rose-600" disabled={busy} onClick={() => void updateListingStatus(listing, "CANCELLED")}>
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
-            <CheckCircle2 size={12} /> Connected
-          </div>
-        </div>
-        <div className="text-[11px] text-ink-500 mt-1">Auto-filled from your connected YouTube account. No paste needed.</div>
-      </div>
-
-      <div>
-        <label className="text-sm font-medium">How many subscribers do you want?</label>
-        <input
-          type="number"
-          min={1}
-          value={subs}
-          onChange={(e) => setSubs(Math.max(1, Number(e.target.value) || 0))}
-          className="input mt-1"
-        />
-        <div className="text-[11px] text-ink-500 mt-1">Min 1, max 100,000</div>
-      </div>
-
-      <div className="card p-3 bg-[rgb(var(--border))]/30 space-y-1">
-        <div className="text-sm flex items-center justify-between">
-          <span className="text-ink-500">Cost per sub</span>
-          <span className="font-semibold">{formatCoins(reward)} 🪙</span>
-        </div>
-        <div className="text-sm flex items-center justify-between">
-          <span className="text-ink-500">Total cost</span>
-          <span className="font-extrabold text-base">{formatCoins(budget)} 🪙</span>
-        </div>
-        <div className="text-[11px] text-ink-500 pt-1 border-t border-[rgb(var(--border))]">
-          Subscribers must keep their YouTube channel and subscriptions public. Our background audit system checks compliance daily — if a user unsubscribes, their reward is reversed.
-        </div>
-      </div>
-
-      {budget > balance && <div className="text-sm text-rose-600">You need {formatCoins(budget - balance)} more coins. <Link className="underline" href="/coins">Buy coins</Link></div>}
-      {err && <div className="text-sm text-rose-600">{err}</div>}
-
-      <button onClick={submit} disabled={!valid || submitting} className="btn btn-primary w-full">
-        {submitting ? <Loader2 size={14} className="animate-spin" /> : <Users size={14} />} Create S2S campaign
-      </button>
-    </div>
-  );
-}
-
-function CampaignRow({ c, onChange, onViewSubs }: { c: Campaign; onChange: () => void; onViewSubs?: (id: string) => void }) {
-  const [busy, setBusy] = useState(false);
-  async function setStatus(status: string) {
-    setBusy(true);
-    await fetch(`/api/campaigns/${c.id}/status`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ status }) });
-    setBusy(false); onChange();
-  }
-  const pct = c.totalBudget > 0 ? Math.min(100, Math.round((c.spentBudget / c.totalBudget) * 100)) : 0;
-  return (
-    <div className="rounded-xl border border-[rgb(var(--border))] p-3">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold break-words">{c.title}</div>
-          <div className="text-[11px] text-ink-500">{c.type === "VIDEO_VIEW" ? "Video" : "Subscriber"} · {c.status.toLowerCase()} · {timeAgo(c.createdAt)}</div>
-        </div>
-        <div className="chip flex-shrink-0">{c.rewardPerAction} 🪙</div>
-      </div>
-      <div className="mt-2 h-1.5 rounded-full bg-[rgb(var(--border))] overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-brand-500 to-rose-500" style={{ width: `${pct}%` }} />
-      </div>
-      <div className="mt-1 flex items-center justify-between text-[11px] text-ink-500">
-        <span>{formatNumber(c.completedActions)}/{formatNumber(c.maxActions)} actions</span>
-        <span>{formatNumber(c.spentBudget)}/{formatNumber(c.totalBudget)} 🪙</span>
-      </div>
-      <div className="mt-2 flex gap-1 flex-wrap">
-        {c.status === "ACTIVE" ? (
-          <button onClick={() => setStatus("PAUSED")} disabled={busy} className="btn btn-ghost h-7 px-2 text-xs"><Pause size={12} /> Pause</button>
-        ) : c.status === "PAUSED" ? (
-          <button onClick={() => setStatus("ACTIVE")} disabled={busy} className="btn btn-ghost h-7 px-2 text-xs"><Play size={12} /> Resume</button>
-        ) : null}
-        {(c.status === "DRAFT" || c.status === "REJECTED") && (
-          <button onClick={() => setStatus("CANCELLED")} disabled={busy} className="btn btn-ghost h-7 px-2 text-xs text-rose-600"><Trash2 size={12} /> Cancel</button>
         )}
-        {c.type === "VIDEO_VIEW" && c.youtubeVideoId && (
-          <a href={`https://www.youtube.com/watch?v=${c.youtubeVideoId}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-7 px-2 text-xs"><ExternalLink size={12} /></a>
-        )}
-        {c.type === "SUBSCRIBER" && c.youtubeChannelId && (
-          <>
-            <a href={`https://www.youtube.com/channel/${c.youtubeChannelId}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost h-7 px-2 text-xs"><ExternalLink size={12} /></a>
-            <button onClick={() => onViewSubs?.(c.id)} disabled={busy} className="btn btn-ghost h-7 px-2 text-xs"><Users size={12} /> Subs</button>
-          </>
-        )}
-      </div>
+      </section>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { AdminClient } from "@/components/admin-client";
 import type { Metadata } from "next";
+import { freeListingCriteria } from "@/lib/listings";
 
 export const dynamic = "force-dynamic";
 
@@ -23,19 +24,15 @@ export default async function AdminPage() {
     );
   }
   const settings = await getSettings();
-  const [users, campaigns, payments, totalCoins] = await Promise.all([
+  const [users, campaigns] = await Promise.all([
     prisma.user.findMany({ orderBy: { createdAt: "desc" }, take: 50, include: { youtubeChannel: true } }),
-    prisma.campaign.findMany({ orderBy: { createdAt: "desc" }, take: 50, include: { owner: { select: { name: true, email: true } } } }),
-    prisma.payment.findMany({ orderBy: { createdAt: "desc" }, take: 20 }),
-    prisma.coinTransaction.aggregate({ _sum: { deltaCoins: true } }),
+    prisma.campaign.findMany({ where: freeListingCriteria, orderBy: { createdAt: "desc" }, take: 50, include: { owner: { select: { name: true, email: true } } } }),
   ]);
   return (
     <AdminClient
       settings={settings}
-      users={users.map((x: any) => ({ id: x.id, email: x.email, name: x.name, role: x.role, status: x.status, createdAt: x.createdAt.toISOString(), updatedAt: x.updatedAt?.toISOString() ?? null, lastSeenAt: x.lastSeenAt?.toISOString() ?? null, xp: x.xp, level: x.level, dailyStreak: x.dailyStreak, totalEarned: x.totalEarned, bio: x.bio, publicProfile: x.publicProfile, yt: x.youtubeChannel ? { title: x.youtubeChannel.title, handle: x.youtubeChannel.handle, thumb: x.youtubeChannel.thumbnailUrl, subscriberCount: x.youtubeChannel.subscriberCount, verified: x.youtubeChannel.verified } : null }))}
-      campaigns={campaigns.map((c: any) => ({ id: c.id, ownerId: c.ownerId, ownerEmail: c.owner.email, type: c.type, status: c.status, title: c.title, spent: c.spentBudget, budget: c.totalBudget, completed: c.completedActions, max: c.maxActions, createdAt: c.createdAt.toISOString() }))}
-      payments={payments.map((p: any) => ({ id: p.id, userId: p.userId, coins: p.coins, amountCents: p.amountCents, status: p.status, createdAt: p.createdAt.toISOString() }))}
-      totalCoins={totalCoins._sum.deltaCoins ?? 0}
+      users={users.map((x: any) => ({ id: x.id, email: x.email, name: x.name, role: x.role, status: x.status, createdAt: x.createdAt.toISOString(), updatedAt: x.updatedAt?.toISOString() ?? null, lastSeenAt: x.lastSeenAt?.toISOString() ?? null, bio: x.bio, publicProfile: x.publicProfile, yt: x.youtubeChannel ? { title: x.youtubeChannel.title, handle: x.youtubeChannel.handle, thumb: x.youtubeChannel.thumbnailUrl, subscriberCount: x.youtubeChannel.subscriberCount, verified: x.youtubeChannel.verified } : null }))}
+      campaigns={campaigns.map((c: any) => ({ id: c.id, ownerId: c.ownerId, ownerEmail: c.owner.email, type: c.type, status: c.status, title: c.title, createdAt: c.createdAt.toISOString() }))}
     />
   );
 }

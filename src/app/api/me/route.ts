@@ -31,8 +31,7 @@ export async function GET(req: NextRequest) {
     if (!u?.user?.id) throw new HttpError(401, "UNAUTHORIZED", "Sign in required");
     const me = await prisma.user.findUnique({ where: { id: u.user.id } });
     const yt = await prisma.youTubeChannel.findUnique({ where: { userId: u.user.id } });
-    const balance = await prisma.coinTransaction.aggregate({ where: { userId: u.user.id }, _sum: { deltaCoins: true } });
-    return NextResponse.json({ user: me, youtube: yt, balance: balance._sum.deltaCoins ?? 0 });
+    return NextResponse.json({ user: me, youtube: yt });
   } catch (e) {
     return handleError(e);
   }

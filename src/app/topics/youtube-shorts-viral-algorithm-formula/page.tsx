@@ -24,13 +24,12 @@ export default function YouTubeShortsViralAlgorithmFormulaPage() {
           <li>Use trending sounds and hashtags</li>
           <li>Encourage likes, comments, and shares</li>
           <li>Post consistently to build momentum</li>
-          <li>Boost initial views with verified campaigns</li>
         </ul>
-        <h2 className="text-lg font-semibold text-ink-900">Boosting Shorts with SUB2SUB</h2>
-        <p>Give your Shorts an initial boost with <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link>. Real creators will watch your shorts, increasing your view count and engagement signals. This early momentum can trigger the algorithm and lead to viral growth. For more tips, check out our <Link href="/youtube-shorts-upload" className="text-brand-500 hover:underline">Shorts upload guide</Link>.</p>
+        <h2 className="text-lg font-semibold text-ink-900">Sharing Shorts</h2>
+        <p>Share Shorts with audiences who are genuinely interested in the topic. Sub2Sub listings are free and intended for discovery only; they do not guarantee views or influence YouTube&apos;s algorithm. For more tips, check out our <Link href="/youtube-shorts-upload" className="text-brand-500 hover:underline">Shorts upload guide</Link>.</p>
       </div>
       <div className="text-center">
-        <Link href="/login" className="btn btn-primary">Create Viral Shorts</Link>
+        <Link href="/s2s" className="btn btn-primary">Browse creator listings</Link>
       </div>
     </div>
   );

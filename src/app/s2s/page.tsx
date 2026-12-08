@@ -10,7 +10,7 @@ export default async function S2SPage() {
     <div className="space-y-4">
       <div>
         <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">Discover</h1>
-        <p className="text-sm text-ink-500">Watch boosted videos in-app (30s minimum) or subscribe to channels. Verified by YouTube.</p>
+        <p className="text-sm text-ink-500">Browse free creator and video listings. Views, subscriptions, and other engagement are voluntary and not guaranteed.</p>
       </div>
       <S2SClient />
     </div>

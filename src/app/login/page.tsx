@@ -5,7 +5,7 @@ import { signIn } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Login — SUB2SUB",
-  description: "Sign in to SUB2SUB with Google. Access your creator dashboard, campaigns, and coin balance.",
+  description: "Sign in to SUB2SUB with Google to manage your creator listings.",
   alternates: { canonical: "https://sub2sub.com/login" },
   robots: { index: false, follow: true },
 };

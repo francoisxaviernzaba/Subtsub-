@@ -52,5 +52,3 @@ export function handleError(e: unknown) {
   console.error("[api] unhandled", e);
   return jsonError(500, "INTERNAL", "Internal server error");
 }
-
-export const zCoins = z.number().int().min(1).max(1_000_000_000);

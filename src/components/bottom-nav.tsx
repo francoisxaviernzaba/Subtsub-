@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Users, Rocket, Coins, Plus } from "lucide-react";
+import { Users, Rocket } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const items = [
-  { href: "/s2s", label: "Earn", icon: Users },
-  { href: "/boost", label: "Boost", icon: Rocket, primary: true },
-  { href: "/coins", label: "Coins", icon: Coins },
+  { href: "/s2s", label: "Discover", icon: Users },
+  { href: "/boost", label: "My listings", icon: Rocket, primary: true },
 ];
 
 export function BottomNav() {
@@ -65,8 +64,8 @@ export function BottomNav() {
 export function DesktopNav() {
   const pathname = usePathname() || "";
   const links = [
-    { href: "/s2s", label: "Earn" },
-    { href: "/boost", label: "Boost" },
+    { href: "/s2s", label: "Discover" },
+    { href: "/boost", label: "My listings" },
   ];
   return (
     <nav className="hidden md:flex items-center gap-1">

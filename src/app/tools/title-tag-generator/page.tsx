@@ -27,7 +27,7 @@ export default function TitleTagGeneratorPage() {
           <li>Perfect for creators of all levels</li>
         </ul>
         <h2 className="text-lg font-semibold text-ink-900">Complete Your Optimization</h2>
-        <p>Titles and tags are just part of the equation. Create matching thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>, and boost your views with <Link href="/youtube-video-promotion" className="text-brand-500 hover:underline">video promotion campaigns</Link>. For a full channel review, try our <Link href="/tools/channel-growth-audit" className="text-brand-500 hover:underline">channel growth audit</Link>.</p>
+        <p>Titles and tags are just part of the equation. Create matching thumbnails with our <Link href="/youtube-thumbnail-maker" className="text-brand-500 hover:underline">thumbnail maker</Link>. For a full channel review, try our <Link href="/tools/channel-growth-audit" className="text-brand-500 hover:underline">channel growth audit</Link>. Listings do not guarantee views.</p>
       </div>
       <div className="text-center">
         <Link href="/youtube-title-generator" className="btn btn-secondary mr-2">Title Generator</Link>
