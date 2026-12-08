@@ -7,12 +7,14 @@ const PROTECTED_API_PREFIXES = ["/api/me", "/api/discover", "/api/tasks", "/api/
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  const requestHeaders = new Headers(req.headers);
+  requestHeaders.set("x-pathname", pathname);
 
   const isProtectedPage = PROTECTED_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
   const isProtectedApi = PROTECTED_API_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
   if (!isProtectedPage && !isProtectedApi) {
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const hasSession =
@@ -30,7 +32,7 @@ export function middleware(req: NextRequest) {
     url.searchParams.set("from", pathname);
     return NextResponse.redirect(url);
   }
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {

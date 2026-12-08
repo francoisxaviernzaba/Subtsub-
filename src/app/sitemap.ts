@@ -2,7 +2,6 @@ import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://sub2sub.com";
-  const lastModified = "2026-11-17";
 
   const pages = [
     "/",
@@ -34,8 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/community-guidelines",
     "/contact",
     "/account-deletion",
-    "/login",
-    "/signup",
     "/free-youtube-subscribers",
     "/youtube-subscriber-tracker",
     "/youtube-title-generator",
@@ -69,7 +66,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((path) => ({
     url: `${base}${path}`,
-    lastModified,
     changeFrequency: path === "/" ? "daily" : "weekly",
     priority: path === "/" ? 1.0 : path === "/pricing" || path === "/how-it-works" ? 0.95 : 0.85,
   }));
